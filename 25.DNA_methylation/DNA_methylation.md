@@ -28,16 +28,38 @@ git pull
 ```
 cd 25.DNA_methylation
 module load miniconda3/24.1.2-py310
+
+# install the tools, use ONE of the two options
+# option 1: you have the "mapping" environment from lecture 21: add pbmm2 and pb-CpG-tools to it
+conda install -n mapping -c conda-forge -c bioconda pbmm2 pb-cpg-tools -y
+
+# option 2: you don't have the "mapping" environment, or option 1 failed: create it from mapping.yml (about 2 minutes)
+conda env create -f mapping.yml -y
+
+# test if the tools are installed: each line prints a version, not "command not found"
 conda activate mapping
-conda install -n mapping pbmm2 pb-cpg-tools -c bioconda -y
+pbmm2 --version
+aligned_bam_to_cpg_scores --version
+```
+
+### Link the genome, its annotations, and the HiFi reads
+```
+cd /fs/scratch/PAS3124/name_data/MG5720/25.DNA_methylation
+ln -s ../data/B73_chr2_5M.fa
+ln -s ../data/B73_chr2_5M.Zm00001eb.1.genes.gff3
+# the B73 TE annotation from lecture 24
+ln -s ../data/B73_chr2_5M.EDTA.TEanno.gff3
+# PacBio HiFi reads with 5mC information
+ln -s ../data/B73_chr2_5M.hifi_reads.bam
+ls -lL
 ```
 
 ## Part 1: Start our analysis 
-First, let check out the PacBio BAM file that contains 5mC information
+First, let's check out the PacBio BAM file that contains 5mC information
 ```bash
 samtools view B73_chr2_5M.hifi_reads.bam | less
 ```
-Do you know what does each field means? Try to copy the information of a single read and ask AI.
+Do you know what each field means? Try copying the information of a single read and ask AI. Shrink the font size to show a full read's information.
 
 
 ### Align PacBio long reads to the reference
@@ -76,7 +98,7 @@ zcat B73_chr2_5M.hifi_reads.CpG.combined.bed.gz | less
 ```
 
 ### Download these files and load onto your IGV
->B73_chr2_5M.fa                      
+B73_chr2_5M.fa                      
 B73_chr2_5M.EDTA.TEanno.gff3   
 B73_chr2_5M.Zm00001eb.1.genes.gff3   
 B73_chr2_5M.hifi_reads.aln.bam    
