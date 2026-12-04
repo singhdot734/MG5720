@@ -40,9 +40,15 @@ git pull
 
 Now, in **Files** located in the **Viewer Pane** (bottom right window), click **More** > **Go To Working Directory**, open the 
 `26.TEs_and_regulation` folder, and click the `26.TEs_and_regulation.Rproj` file. Select **General** 
-if it pops up a "Project Options" window. This will initialize the enviornment and dependencies automatically. Now you can open the 
-`Regulation.Rmd` file by clicking on it in **Files** and it will pop up in the **Editor Pane** (upper left window). Execute everything there 
-before continuing below. 
+if it pops up a "Project Options" window. This activates the project's `renv` environment.
+
+Now open the `Regulation.Rmd` file by clicking on it in **Files**; it will appear in the **Editor Pane** (upper left window).
+
+**Run the `setup` chunk first.** It calls `renv::restore()`, which installs the exact package versions this activity
+needs. The first run takes roughly 10-20 minutes and requires an internet connection, so start it early. Opening the
+`.Rproj` alone does NOT install the packages.
+
+Then run the remaining chunks in order, top to bottom, before continuing below.
 
 
 ##### 3. Explore in Cytoscape 

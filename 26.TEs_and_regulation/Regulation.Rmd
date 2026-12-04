@@ -2,7 +2,7 @@
 title: "TEs_and_Regulation"
 author: "Caleb G"
 date: "2025-12-01"
-output: none
+output: html_document
 editor_options:
   chunk_output_type: console
 ---
@@ -12,31 +12,16 @@ This markdown should be included in the git pull/clone, so access it from inside
 ## Start Here
 We'll begin by initializing the environment to make sure all dependencies are present and data objects are loaded. Click the run button on the setup section below. 
 ```{r setup, include=FALSE, message=FALSE, warning=FALSE}
-# set the location of this script as the working directory
-script_path <- rstudioapi::getActiveDocumentContext()$path
-script_dir  <- dirname(script_path)
-setwd(script_dir)
+# The .Rproj already sets the working directory to this folder - no setwd() needed.
 
-# Use project-local renv library
-if (!requireNamespace("renv", quietly = TRUE)) {
-  install.packages("renv")
-}
-# this installation will take ~10 minutes
-if (!requireNamespace("WGCNA", quietly = TRUE)) {
-  install.packages("WGCNA")
-}
-if (!requireNamespace("pheatmap", quietly = TRUE)) {
-  install.packages("pheatmap")
-}
-if (!requireNamespace("dplyr", quietly = TRUE)) {
-  install.packages("dplyr")
-}
-
+# Restore the exact package versions recorded in renv.lock.
+# The FIRST run takes roughly 10-20 minutes; later runs are near-instant.
+renv::restore(prompt = FALSE)
 
 # Source helper functions
 source("Regulation_SourceCode.R")
 
-# Load WGCNA results from the precompiled data WGCNA_fullResults.rds 
+# Load WGCNA results from the precompiled data WGCNA_fullResults.rds
 wgcna_res <- readRDS("WGCNA_fullResults.rds")
 
 bwnet        <- wgcna_res$bwnet
@@ -46,7 +31,7 @@ traits       <- wgcna_res$traits
 datExpr      <- wgcna_res$datExpr
 stopifnot(nrow(MEs) == nrow(traits))
 sampN <- nrow(MEs)
-```
+````
 
 
 ## Top-level heatmap of full WGCNA result
@@ -68,6 +53,7 @@ MEs <- heat_res$MEs_renamed
 
 
 ## Producing networks - Full module view
+**Run the heatmap chunk above first.** It renames the module eigengenes from colour names to M1...M39, which is what `modules = "M2"` below refers to.
 This will process a specific module for an indicated tissue for viewing in Cytoscape. 
 The funciton will automatically create a folder in your working directory following a 
 cyto_ME(Mx) format. We will use the .zip file in this subdirectory. 
@@ -91,7 +77,7 @@ cyto_res <- run_cytoscape_section(
 ## Producing networks - exploring candidate expression
 After examining the network in cytoscape, we can choose a specific LTR-RT and examine its top 
 20 edgge-weight partners in a heatmap to examine expression patterns throughout the plant. 
-```{r cytoscape, message=TRUE, warning=TRUE}
+```{r cytoscape_candidate, message=TRUE, warning=TRUE}
 cyto_res <- run_cytoscape_section(
   datExpr          = datExpr,
   traits           = traits,
